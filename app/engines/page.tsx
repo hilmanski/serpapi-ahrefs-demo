@@ -47,7 +47,7 @@ export default async function EnginesPage({
           <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
             Google · News · YouTube · Trends — all at once, powered by{' '}
             <a
-              href="https://serpapi.com"
+              href="https://serpapi.com?utm_source=ahrefs_evolve"
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-blue-600 hover:underline dark:text-blue-400"

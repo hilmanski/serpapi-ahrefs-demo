@@ -91,7 +91,7 @@ export default async function AIOverviewPage({
           </h1>
           <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
             Powered by{' '}
-            <a href="https://serpapi.com" target="_blank" rel="noopener noreferrer"
+            <a href="https://serpapi.com?utm_source=ahrefs_evolve" target="_blank" rel="noopener noreferrer"
               className="font-medium text-violet-600 hover:underline dark:text-violet-400">
               SerpApi
             </a>

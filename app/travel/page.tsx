@@ -223,7 +223,7 @@ export default async function TravelPage({
           </h1>
           <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
             Describe your trip in plain English — powered by{' '}
-            <a href="https://serpapi.com" target="_blank" rel="noopener noreferrer"
+            <a href="https://serpapi.com?utm_source=ahrefs_evolve" target="_blank" rel="noopener noreferrer"
               className="font-medium text-sky-600 hover:underline dark:text-sky-400">SerpApi
             </a>
             {' '}+{' '}

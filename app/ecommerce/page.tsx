@@ -131,7 +131,7 @@ export default async function EcommercePage({
           </h1>
           <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
             Search Amazon, eBay, and Google Shopping in parallel — powered by{' '}
-            <a href="https://serpapi.com" target="_blank" rel="noopener noreferrer"
+            <a href="https://serpapi.com?utm_source=ahrefs_evolve" target="_blank" rel="noopener noreferrer"
               className="font-medium text-orange-600 hover:underline dark:text-orange-400">
               SerpApi
             </a>
