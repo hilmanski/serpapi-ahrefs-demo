@@ -29,6 +29,8 @@ export interface PixelPositionData {
   query: string
   viewport: { width: number; height: number }
   elements: SerpElement[]
+  screenshot?: string
+  screenshotSize?: { width: number; height: number }
 }
 
 export interface SerpMapDebug {
@@ -53,6 +55,59 @@ function classifyKey(key: string): ElementType {
   if (key.includes('shopping') || key.includes('product')) return 'shopping'
   if (key.includes('organic')) return 'organic'
   return 'other'
+}
+
+function toXrayUrl(rawHtmlFile: string | undefined): string | undefined {
+  if (!rawHtmlFile || !/\.html(?:[?#].*)?$/i.test(rawHtmlFile)) return undefined
+  return rawHtmlFile.replace(/\.html(?:([?#].*)?)$/i, '.xray$1')
+}
+
+async function renderXrayScreenshot(
+  rawHtmlFile: string | undefined,
+  viewport: { width: number; height: number }
+): Promise<{ screenshot?: string; screenshotSize?: { width: number; height: number } }> {
+  const xrayUrl = toXrayUrl(rawHtmlFile)
+  if (!xrayUrl) return {}
+
+  let browser: Awaited<ReturnType<typeof import('playwright')['chromium']['launch']>> | undefined
+
+  try {
+    const { chromium } = await import('playwright')
+
+    browser = await chromium.launch({ headless: true })
+    const page = await browser.newPage({
+      deviceScaleFactor: 1,
+      viewport,
+    })
+    const response = await page.goto(xrayUrl, { waitUntil: 'load', timeout: 15_000 })
+    if (!response?.ok()) return {}
+    await page.waitForLoadState('networkidle', { timeout: 5_000 }).catch(() => undefined)
+
+    const screenshotSize = await page.evaluate((viewportSize) => {
+      const body = document.body
+      const html = document.documentElement
+      return {
+        width: Math.max(body.scrollWidth, body.offsetWidth, html.clientWidth, html.scrollWidth, html.offsetWidth, viewportSize.width),
+        height: Math.max(body.scrollHeight, body.offsetHeight, html.clientHeight, html.scrollHeight, html.offsetHeight, viewportSize.height),
+      }
+    }, viewport)
+
+    const buffer = await page.screenshot({
+      fullPage: true,
+      scale: 'css',
+      type: 'png',
+    })
+
+    return {
+      screenshot: `data:image/png;base64,${buffer.toString('base64')}`,
+      screenshotSize,
+    }
+  } catch (error) {
+    console.error('Failed to render xray screenshot', error)
+    return {}
+  } finally {
+    await browser?.close()
+  }
 }
 
 function extractElements(data: any): SerpElement[] {
@@ -142,6 +197,7 @@ export async function fetchSerpMap(query: string): Promise<SerpMapResponse> {
   }
 
   const elements = extractElements(pixelData)
+  const screenshotData = await renderXrayScreenshot(searchData.search_metadata?.raw_html_file ?? pixelData.search_metadata?.raw_html_file, viewport)
 
-  return { data: { query, viewport, elements } }
+  return { data: { query, viewport, elements, ...screenshotData } }
 }

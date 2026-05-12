@@ -68,7 +68,7 @@ export default async function SerpMapPage({
 
         {response?.data && (
           <div className="mt-8">
-            <SerpCanvas data={response.data} domain={domain} />
+            <SerpCanvas key={response.data.query} data={response.data} domain={domain} />
           </div>
         )}
       </div>
