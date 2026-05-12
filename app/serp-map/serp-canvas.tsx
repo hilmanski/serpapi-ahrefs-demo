@@ -88,7 +88,7 @@ export default function SerpCanvas({
         <div>
           <p className="text-sm font-medium text-zinc-800 dark:text-zinc-200">SERP view</p>
           <p className="text-xs text-zinc-400">
-            {data.screenshot ? 'Toggle the raw position map or overlay it on top of the X-Ray screenshot.' : 'X-Ray screenshot is unavailable for this response.'}
+            {data.screenshot ? 'Toggle the raw position map or overlay it on top of the page.' : 'X-Ray screenshot is unavailable for this response.'}
           </p>
         </div>
         <button
