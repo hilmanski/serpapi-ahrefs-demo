@@ -197,20 +197,19 @@ export default function SerpCanvas({
         </div>
       </div>
 
-      {/* Tooltip / detail panel */}
+      {/* Floating tooltip / detail panel */}
       {hovered && (
-        <div className="rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="pointer-events-none fixed bottom-4 right-4 z-50 w-80 rounded-xl border border-zinc-200 bg-white/95 px-4 py-3 text-sm shadow-xl backdrop-blur dark:border-zinc-700 dark:bg-zinc-900/95">
           <div className="flex items-center gap-2 mb-1">
             <span className={`h-3 w-3 rounded-sm ${TYPE_STYLES[hovered.type].legend}`} />
             <span className="font-semibold text-zinc-900 dark:text-zinc-100">{TYPE_LABELS[hovered.type]}</span>
             {hovered.position && <span className="text-zinc-400 text-xs">#{hovered.position}</span>}
           </div>
-          <p className="text-zinc-700 dark:text-zinc-300 truncate">{hovered.label}</p>
+          <p className="truncate text-zinc-700 dark:text-zinc-300">{hovered.label}</p>
           {hovered.link && (
-            <a href={hovered.link} target="_blank" rel="noopener noreferrer"
-              className="text-xs text-blue-600 hover:underline dark:text-blue-400 truncate block mt-0.5">
+            <p className="mt-0.5 block truncate text-xs text-blue-600 dark:text-blue-400">
               {hovered.link}
-            </a>
+            </p>
           )}
           <p className="mt-1.5 text-xs text-zinc-400">
             x: {hovered.rect.x} · y: {hovered.rect.y} · {hovered.rect.width}×{hovered.rect.height}px
